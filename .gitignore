@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+*.log
+hardware/esp32_robot_controller/secrets.h
+.DS_Store
+Thumbs.db
+.vscode/netstat -ano | findstr :3000

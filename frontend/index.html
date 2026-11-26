@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library Silent Monitoring System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: '#151c2c',
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        accent: '#8b5cf6',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-darkBg text-gray-200 font-sans antialiased overflow-hidden flex flex-col h-screen relative">
+    
+    <!-- Top Navbar -->
+    <header class="h-16 bg-darkCard/80 backdrop-blur-md border-b border-gray-800 flex items-center justify-between px-8 z-20">
+        <div class="flex items-center">
+            <i class="fa-solid fa-robot text-primary text-2xl mr-3"></i>
+            <h1 class="text-xl font-bold text-white tracking-wide">SilentZone<span class="text-primary">.io</span></h1>
+        </div>
+        <div class="flex items-center space-x-6">
+            <a href="index.html" class="text-primary font-medium hover:text-blue-400 transition">Home</a>
+            <a href="login.html" class="px-5 py-2 rounded-full border border-primary/50 text-primary hover:bg-primary hover:text-white transition shadow-[0_0_10px_rgba(59,130,246,0.2)]">
+                Login <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Landing Section -->
+    <main class="flex-1 relative flex flex-col justify-center items-center text-center">
+        <!-- Backgrounds -->
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-40"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-transparent"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 flex flex-col justify-center items-center text-center">
+            <div class="inline-flex items-center px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-8 animate-fade-in-up">
+                <span class="flex w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></span>
+                Status: System Online & Monitoring
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6 animate-fade-in-up"
+                style="animation-delay: 0.1s;">
+                Smart Library <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Silent Monitoring</span> System
+            </h1>
+            <p class="mt-4 text-xl text-gray-300 max-w-2xl mx-auto mb-10 animate-fade-in-up"
+                style="animation-delay: 0.2s;">
+                Advanced IoT-based detection of disturbances in library silent zones. Utilizing real-time
+                acoustic, motion, and proximity telemetry.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up"
+                style="animation-delay: 0.3s;">
+                <a href="login.html" class="px-8 py-3 bg-primary hover:bg-blue-600 text-white rounded-lg font-medium transition-all shadow-[0_0_15px_rgba(59,130,246,0.5)] transform hover:-translate-y-1">
+                    Access Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-darkBg border-t border-gray-800 py-4 px-6 text-center text-xs text-gray-500 z-10 w-full">
+        &copy; 2026 Smart Library Silent Monitoring System. All rights reserved.
+    </footer>
+
+</body>
+</html>

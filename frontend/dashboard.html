@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library Silent Monitoring System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#0b0f19',
+                        darkCard: '#151c2c',
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        accent: '#8b5cf6',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <!-- 3D Model Viewer -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+
+<body class="bg-darkBg text-gray-200 font-sans antialiased overflow-hidden flex h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar"
+        class="w-64 bg-darkCard border-r border-gray-800 flex flex-col transition-transform duration-300 z-20">
+        <div class="h-16 flex items-center justify-center border-b border-gray-800 px-4">
+            <i class="fa-solid fa-robot text-primary text-2xl mr-2"></i>
+            <h1 class="text-lg font-bold text-white tracking-wide truncate">SilentZone<span
+                    class="text-primary">.io</span></h1>
+        </div>
+
+        <div class="flex-1 overflow-y-auto py-4 custom-scrollbar">
+            <nav class="space-y-1 px-3">
+                <a href="#home"
+                    class="nav-link active flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="home-section">
+                    <i class="fa-solid fa-house w-6 text-center mr-2"></i> Landing Page
+                </a>
+                <a href="#dashboard"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="dashboard-section">
+                    <i class="fa-solid fa-chart-line w-6 text-center mr-2"></i> Dashboard
+                </a>
+                <a href="#sensors"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="sensors-section">
+                    <i class="fa-solid fa-microchip w-6 text-center mr-2"></i> Sensors
+                </a>
+                <a href="#alerts"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="alerts-section">
+                    <i class="fa-solid fa-bell w-6 text-center mr-2"></i> Alerts
+                </a>
+                <a href="#logs"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="logs-section">
+                    <i class="fa-solid fa-list w-6 text-center mr-2"></i> System Logs
+                </a>
+                <a href="#gallery"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="gallery-section">
+                    <i class="fa-solid fa-images w-6 text-center mr-2"></i> Gallery
+                </a>
+                <a href="#docs"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="docs-section">
+                    <i class="fa-solid fa-book w-6 text-center mr-2"></i> Docs
+                </a>
+                <a href="#team"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="team-section">
+                    <i class="fa-solid fa-users w-6 text-center mr-2"></i> Team
+                </a>
+
+                <a href="#users"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="users-section">
+                    <i class="fa-solid fa-users-gear w-6 text-center mr-2"></i> User Access
+                </a>
+            </nav>
+
+            <hr class="border-gray-800 my-4 mx-3">
+
+            <nav class="space-y-1 px-3">
+                <a href="#profile"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors"
+                    data-target="profile-section">
+                    <i class="fa-solid fa-id-badge w-6 text-center mr-2"></i> User Profile
+                </a>
+                <a href="#" id="logout-btn"
+                    class="nav-link flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-colors hover:bg-danger/10 hover:text-red-400">
+                    <i class="fa-solid fa-sign-out-alt w-6 text-center mr-2 text-danger"></i> Logout
+                </a>
+            </nav>
+        </div>
+
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col relative overflow-hidden">
+
+        <!-- Top Navbar -->
+        <header
+            class="h-16 bg-darkCard/80 backdrop-blur-md border-b border-gray-800 flex items-center justify-between px-6 z-10">
+            <div class="flex items-center">
+                <button id="mobile-menu-btn" class="text-gray-400 hover:text-white lg:hidden mr-4">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <h2 id="page-title" class="text-lg font-semibold text-white">Home</h2>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button
+                    class="relative p-2 text-gray-400 hover:text-white transition-colors rounded-full hover:bg-gray-800"
+                    onclick="document.querySelector(`[data-target='alerts-section']`).click()">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-danger rounded-full animate-pulse"></span>
+                </button>
+                <div class="flex items-center gap-3 pl-4 border-l border-gray-700 cursor-pointer hover:bg-gray-800/50 p-1.5 rounded-lg transition"
+                    onclick="document.querySelector(`[data-target='profile-section']`).click()">
+                    <div class="text-right hidden sm:block">
+                        <p id="header-user-name" class="text-sm font-medium text-white">Admin User</p>
+                        <p class="text-xs text-gray-400">admin@library.edu</p>
+                    </div>
+                    <img id="header-avatar"
+                        src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="Avatar"
+                        class="w-9 h-9 rounded-full border border-gray-600">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-darkBg p-6 custom-scrollbar relative">
+
+            <!-- 1. Landing Page -->
+            <section id="home-section" class="content-section active min-h-full relative">
+                <div
+                    class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1568667256549-094345857637?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-40">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-darkBg via-darkBg/60 to-transparent"></div>
+
+                <div
+                    class="relative z-10 max-w-4xl mx-auto px-4 py-16 sm:px-6 lg:px-8 min-h-[80vh] flex flex-col justify-center items-center text-center">
+                    <div
+                        class="inline-flex items-center px-4 py-2 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-medium mb-8 animate-fade-in-up">
+                        <span class="flex w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></span>
+                        Status: System Online & Monitoring
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-white tracking-tight mb-6 animate-fade-in-up"
+                        style="animation-delay: 0.1s;">
+                        Smart Library <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Silent
+                            Monitoring</span> System
+                    </h1>
+                    <p class="mt-4 text-xl text-gray-300 max-w-2xl mx-auto mb-10 animate-fade-in-up"
+                        style="animation-delay: 0.2s;">
+                        Advanced IoT-based detection of disturbances in library silent zones. Utilizing real-time
+                        acoustic, motion, and proximity telemetry.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up"
+                        style="animation-delay: 0.3s;">
+                        <button
+                            class="px-8 py-3 bg-primary hover:bg-blue-600 text-white rounded-lg font-medium transition-all shadow-[0_0_15px_rgba(59,130,246,0.5)] transform hover:-translate-y-1"
+                            onclick="document.querySelector('[data-target=\'dashboard-section\']').click()">
+                            View Dashboard <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                        <button
+                            class="px-8 py-3 bg-transparent border border-gray-600 hover:border-gray-400 hover:bg-gray-800 text-white rounded-lg font-medium transition-all"
+                            onclick="document.querySelector('[data-target=\'docs-section\']').click()">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- 3. User Profile -->
+            <section id="profile-section" class="content-section">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Profile Header -->
+                    <div class="bg-darkCard rounded-2xl border border-gray-800 p-8 mb-6 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-32 bg-gradient-to-r from-primary/20 to-accent/20">
+                        </div>
+                        <div class="relative z-10 flex flex-col md:flex-row items-center md:items-end gap-6 pt-12">
+                            <div class="relative">
+                                <img id="profile-avatar"
+                                    src="https://ui-avatars.com/api/?name=Admin&size=128&background=3b82f6&color=fff"
+                                    class="w-32 h-32 rounded-full border-4 border-darkCard shadow-xl" alt="Profile">
+                                <button onclick="alert('Camera options: Upload new avatar (Simulated)')"
+                                    class="absolute bottom-0 right-0 bg-gray-700 hover:bg-gray-600 p-2 rounded-full text-white transition">
+                                    <i class="fa-solid fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="flex-1 text-center md:text-left pb-2">
+                                <h2 id="profile-display-name" class="text-3xl font-bold text-white">Admin</h2>
+                                <p id="profile-display-role" class="text-primary font-medium">System Administrator</p>
+                            </div>
+                            <div class="flex gap-3 pb-2">
+                                <button id="save-profile-btn"
+                                    class="px-4 py-2 bg-primary hover:bg-blue-600 text-white rounded-lg font-medium transition text-sm">Save
+                                    Changes</button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-darkCard rounded-xl border border-gray-800 p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-800 pb-3 mb-4">Personal
+                                Information</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-xs text-gray-500 uppercase tracking-wider">Full Name</label>
+                                    <input type="text" id="profile-name-input" value="Admin"
+                                        class="mt-1 bg-darkBg border border-gray-700 text-white text-sm rounded-lg block w-full p-2.5">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-500 uppercase tracking-wider">Email Address</label>
+                                    <input type="email" value="admin@library.edu"
+                                        class="mt-1 bg-darkBg border border-gray-700 text-gray-400 text-sm rounded-lg block w-full p-2.5"
+                                        disabled>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-gray-500 uppercase tracking-wider">Role</label>
+                                    <select id="profile-role-input"
+                                        class="mt-1 bg-darkBg border border-gray-700 text-white text-sm rounded-lg block w-full p-2.5">
+                                        <option value="System Administrator">Administrator</option>
+                                        <option value="Moderator">Moderator</option>
+                                        <option value="Viewer">Viewer</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-darkCard rounded-xl border border-gray-800 p-6">
+                            <h3 class="text-lg font-semibold text-white border-b border-gray-800 pb-3 mb-4">Account
+                                Settings</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-white font-medium text-sm">Email Notifications</p>
+                                        <p class="text-gray-500 text-xs">Receive daily summary reports</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer" checked>
+                                        <div
+                                            class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-white font-medium text-sm">SMS Alerts</p>
+                                        <p class="text-gray-500 text-xs">Immediate critical alerts</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" value="" class="sr-only peer" checked>
+                                        <div
+                                            class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary">
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Login Credentials Card -->
+                    <div class="bg-darkCard rounded-xl border border-gray-800 p-6 mt-6">
+                        <h3 class="text-lg font-semibold text-white border-b border-gray-800 pb-3 mb-4">Login
+                            Credentials</h3>
+                        <p class="text-xs text-gray-400 mb-4">Update your username and password for accessing the
+                            dashboard. Next time you login, you will use these credentials.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="text-xs text-gray-500 uppercase tracking-wider">Login Username</label>
+                                <input type="text" id="profile-login-user" placeholder="Enter new username"
+                                    class="mt-1 bg-darkBg border border-gray-700 text-white text-sm rounded-lg block w-full p-2.5">
+                            </div>
+                            <div>
+                                <label class="text-xs text-gray-500 uppercase tracking-wider">New Password</label>
+                                <input type="password" id="profile-login-pass" placeholder="Leave blank to keep current"
+                                    class="mt-1 bg-darkBg border border-gray-700 text-white text-sm rounded-lg block w-full p-2.5">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Real-Time Dashboard -->
+            <section id="dashboard-section" class="content-section">
+                <!-- Top Metrics Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                    <!-- Metric 1 -->
+                    <div
+                        class="bg-darkCard rounded-xl border border-gray-800 p-5 relative overflow-hidden group hover:border-primary/50 transition">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <i
+                                class="fa-solid fa-volume-high text-6xl text-primary group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-400 mb-1">Noise Level</p>
+                        <div class="flex items-baseline mb-2">
+                            <h3 class="text-3xl font-bold text-white" id="db-metric">42</h3>
+                            <span class="text-sm text-gray-500 ml-1">dB</span>
+                        </div>
+                        <div class="flex items-center text-xs">
+                            <span class="text-secondary bg-secondary/10 px-2 py-0.5 rounded flex items-center">
+                                <i class="fa-solid fa-check-circle mr-1"></i> Normal
+                            </span>
+                            <span class="text-gray-500 ml-2">Threshold: 60dB</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric 2 -->
+                    <div
+                        class="bg-darkCard rounded-xl border border-gray-800 p-5 relative overflow-hidden group hover:border-accent/50 transition">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <i
+                                class="fa-solid fa-person-walking text-6xl text-accent group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-400 mb-1">Motion Status</p>
+                        <h3 class="text-2xl font-bold text-accent mb-2" id="motion-metric">Undetected</h3>
+                        <div class="flex items-center text-xs">
+                            <span class="text-gray-400">PIR Sensor active</span>
+                        </div>
+                    </div>
+
+                    <!-- Metric 4 (Now Metric 3) -->
+                    <div class="bg-darkCard rounded-xl border border-gray-800 p-5 relative overflow-hidden group hover:border-danger/50 transition cursor-pointer"
+                        onclick="document.querySelector('[data-target=\'alerts-section\']').click()">
+                        <div class="absolute top-0 right-0 p-4 opacity-10">
+                            <i
+                                class="fa-solid fa-triangle-exclamation text-6xl text-danger group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <p class="text-sm font-medium text-gray-400 mb-1">Alerts Today</p>
+                        <h3 class="text-3xl font-bold text-white mb-2" id="alert-metric">3</h3>
+                        <div class="flex items-center text-xs cursor-pointer text-danger hover:underline"
+                            onclick="document.querySelector('[data-target=\'alerts-section\']').click()">
+                            View details <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Main Chart -->
+                    <div class="bg-darkCard rounded-xl border border-gray-800 p-5 lg:col-span-2">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-semibold text-white">Live Noise Level Tracking</h3>
+                            <div class="flex gap-2">
+                                <span class="flex items-center text-xs text-primary"><span
+                                        class="w-2 h-2 rounded-full bg-primary mr-2"></span> dB Level</span>
+                                <span class="flex items-center text-xs text-danger"><span
+                                        class="w-2 h-2 rounded-full bg-danger mr-2"></span> Threshold</span>
+                            </div>
+                        </div>
+                        <div class="h-72 w-full">
+                            <canvas id="noiseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Secondary Charts -->
+                    <div class="flex flex-col gap-6">
+                        <div class="bg-darkCard rounded-xl border border-gray-800 p-5 flex-1">
+                            <h3 class="font-semibold text-white mb-4 text-sm">Motion Detection Frequency</h3>
+                            <div class="h-40 w-full relative pb-4">
+                                <canvas id="motionChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-darkCard rounded-xl border border-gray-800 p-5 flex-1">
+                            <h3 class="font-semibold text-white mb-4 text-sm">Alerts by Type</h3>
+                            <div class="h-40 w-full relative">
+                                <canvas id="typeChart"></canvas>
+                                <div
+                                    class="absolute inset-0 flex items-center justify-center flex-col pointer-events-none mt-2">
+                                    <span id="type-chart-total" class="text-2xl font-bold text-white">0</span>
+                                    <span class="text-[10px] text-gray-400 uppercase tracking-widest">Total</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Sensor Monitoring Panel -->
+            <section id="sensors-section" class="content-section">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Node 1: Sound -->
+                    <div
+                        class="bg-darkCard rounded-xl border border-gray-800 p-6 flex flex-col items-center relative overflow-hidden text-center glass-panel">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 border border-primary/30">
+                            <i class="fa-solid fa-microphone text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Sound Sensor</h3>
+                        <p class="text-sm text-gray-400 mb-6">KY-037 / MAX4466</p>
+
+                        <!-- Animated Gauge -->
+                        <div class="relative w-40 h-40 mb-4">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                <!-- Background Circle -->
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#1f2937" stroke-width="8"
+                                    stroke-dasharray="251.2" stroke-dashoffset="0"></circle>
+                                <!-- Progress Circle -->
+                                <circle cx="50" cy="50" r="40" fill="none" stroke="#3b82f6" stroke-width="8"
+                                    stroke-dasharray="251.2" stroke-dashoffset="140" stroke-linecap="round"
+                                    id="sound-gauge-svg" class="transition-all duration-500"></circle>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                <span class="text-3xl font-bold text-white" id="sensor-db">42</span>
+                                <span class="text-xs text-gray-400">dB</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full flex justify-between text-xs text-gray-500 font-medium px-4">
+                            <span>30 (Quiet)</span>
+                            <span>90 (Loud)</span>
+                        </div>
+                    </div>
+
+                    <!-- Node 2: PIR Motion -->
+                    <div
+                        class="bg-darkCard rounded-xl border border-gray-800 p-6 flex flex-col items-center relative overflow-hidden text-center glass-panel">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center mb-4 border border-accent/30">
+                            <i class="fa-solid fa-wave-square text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">PIR Motion Sensor</h3>
+                        <p class="text-sm text-gray-400 mb-6">HC-SR501</p>
+
+                        <div class="flex-1 flex flex-col justify-center items-center py-6 w-full">
+                            <div id="motion-indicator-bg"
+                                class="w-32 h-32 rounded-full border-4 border-gray-700 flex items-center justify-center relative transition-colors duration-300">
+                                <div id="motion-indicator-pulse"
+                                    class="absolute inset-0 rounded-full border border-accent/0 opacity-0 bg-accent/20">
+                                </div>
+                                <i id="motion-icon"
+                                    class="fa-solid fa-person text-4xl text-gray-600 transition-colors duration-300"></i>
+                            </div>
+                            <h4 id="sensor-motion-status" class="mt-6 text-xl font-bold text-gray-500">No Motion</h4>
+                        </div>
+                        <div class="w-full bg-gray-800 h-10 rounded-lg flex items-center px-4 justify-between mt-auto">
+                            <span class="text-xs text-gray-400">Status Code:</span>
+                            <span id="motion-code"
+                                class="text-xs font-mono text-gray-300 bg-gray-700 px-2 py-1 rounded">0x00</span>
+                        </div>
+                    </div>
+
+                    <!-- Node 3: Ultrasonic -->
+                    <div
+                        class="bg-darkCard rounded-xl border border-gray-800 p-6 flex flex-col items-center relative overflow-hidden text-center glass-panel">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-secondary/10 flex items-center justify-center mb-4 border border-secondary/30">
+                            <i class="fa-solid fa-satellite-dish text-2xl text-secondary"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Ultrasonic Sensor</h3>
+                        <p class="text-sm text-gray-400 mb-6">HC-SR04</p>
+
+                        <div class="w-full h-40 flex items-end justify-center mb-6 relative">
+                            <!-- Ruler graphics -->
+                            <div
+                                class="absolute left-0 top-0 bottom-0 flex flex-col justify-between text-[10px] text-gray-500 py-1">
+                                <span>200cm</span><span>150cm</span><span>100cm</span><span>50cm</span><span>0cm</span>
+                            </div>
+                            <div
+                                class="w-20 bg-gray-800 rounded-t-lg relative h-full flex items-end ml-8 border-b border-gray-600">
+                                <div id="dist-bar"
+                                    class="w-full bg-gradient-to-t from-secondary/80 to-secondary bg-opacity-80 rounded-t-lg transition-all duration-500"
+                                    style="height: 72%;"></div>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center ml-8 pointer-events-none">
+                                <span id="sensor-dist"
+                                    class="text-2xl font-bold text-white drop-shadow-md bg-darkCard/50 px-3 py-1 rounded-md backdrop-blur-sm border border-gray-700">145cm</span>
+                            </div>
+                        </div>
+
+                        <div class="w-full text-left">
+                            <p class="text-xs text-gray-400 mb-1">Detects proximity to sensor node.</p>
+                            <div class="flex justify-between text-xs">
+                                <span>Coverage: 2-400cm</span>
+                                <span class="text-secondary">Normal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Node 4: MPU6050 Gyroscope/Accelerometer -->
+                    <div
+                        class="bg-darkCard rounded-xl border border-gray-800 p-6 flex flex-col items-center relative overflow-hidden text-center glass-panel">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-purple-500/10 flex items-center justify-center mb-4 border border-purple-500/30">
+                            <i class="fa-solid fa-arrows-spin text-2xl text-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">MPU6050 IMU</h3>
+                        <p class="text-sm text-gray-400 mb-6">6-Axis Gyro & Accel</p>
+
+                        <!-- Dynamic 3D Tilt Visual Box -->
+                        <div class="w-full h-32 flex items-center justify-center mb-4 relative perspective-500">
+                            <div id="mpu-3d-box" class="w-16 h-16 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-xl shadow-lg border border-purple-400/30 flex items-center justify-center transition-all duration-300 transform-style-3d">
+                                <span class="text-[10px] text-white font-bold tracking-wider">ROBOT</span>
+                            </div>
+                        </div>
+
+                        <!-- Status Indicator -->
+                        <div class="w-full flex justify-between items-center mb-4 bg-gray-900/50 px-3 py-2 rounded-lg border border-gray-800">
+                            <span class="text-xs text-gray-500">Position Status:</span>
+                            <span id="mpu-status" class="text-xs font-bold text-secondary flex items-center">
+                                <span class="w-2 h-2 rounded-full bg-secondary mr-1.5 animate-pulse animate-duration-1000"></span> OK
+                            </span>
+                        </div>
+
+                        <!-- X / Y / Z Readings -->
+                        <div class="w-full grid grid-cols-3 gap-2 text-[10px] font-mono text-gray-400 mt-auto">
+                            <div class="bg-gray-800/40 p-1.5 rounded border border-gray-800">
+                                <p class="text-gray-500 uppercase">Roll (X)</p>
+                                <p id="mpu-x" class="text-white font-semibold">0.0°</p>
+                            </div>
+                            <div class="bg-gray-800/40 p-1.5 rounded border border-gray-800">
+                                <p class="text-gray-500 uppercase">Pitch (Y)</p>
+                                <p id="mpu-y" class="text-white font-semibold">0.0°</p>
+                            </div>
+                            <div class="bg-gray-800/40 p-1.5 rounded border border-gray-800">
+                                <p class="text-gray-500 uppercase">Yaw (Z)</p>
+                                <p id="mpu-z" class="text-white font-semibold">0.0°</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Alerts Section -->
+            <section id="alerts-section" class="content-section">
+                <div class="bg-darkCard rounded-xl border border-gray-800 overflow-hidden">
+                    <div class="p-6 border-b border-gray-800 flex justify-between items-center">
+                        <h3 class="text-lg font-bold text-white">System Alerts</h3>
+                        <div class="flex gap-2 items-center">
+                            <select id="alert-filter-select"
+                                class="bg-gray-800 hover:bg-gray-700 text-white pl-3 pr-8 py-1.5 rounded text-sm transition appearance-none cursor-pointer outline-none border-none shadow-sm h-[32px] bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%239ca3af%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:calc(100%-0.5rem)_center] bg-[length:10px_10px]">
+                                <option value="all">Filter: All</option>
+                                <option value="critical">Severity: Critical</option>
+                                <option value="warning">Severity: Warning</option>
+                            </select>
+                            <button id="alert-clear-btn"
+                                class="bg-danger hover:bg-red-600 text-white px-3 py-1.5 rounded text-sm transition h-[32px] flex items-center">Clear
+                                All</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-800/50 text-gray-400 text-xs uppercase tracking-wider">
+                                    <th class="p-4 font-medium">Severity</th>
+                                    <th class="p-4 font-medium">Timestamp</th>
+                                    <th class="p-4 font-medium">Alert Type</th>
+                                    <th class="p-4 font-medium">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-gray-800" id="alerts-tbody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. System Logs -->
+            <section id="logs-section" class="content-section">
+                <div
+                    class="bg-darkCard rounded-xl border border-gray-800 overflow-hidden flex flex-col h-[calc(100vh-120px)]">
+                    <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-gray-900/50">
+                        <div class="flex items-center">
+                            <i class="fa-solid fa-terminal text-gray-400 mr-2"></i>
+                            <h3 class="font-mono text-sm font-semibold text-gray-300">system.log</h3>
+                        </div>
+                        <div class="flex gap-2 items-center">
+                            <select id="log-clear-select"
+                                class="bg-gray-800 hover:bg-gray-700 text-white pl-3 pr-8 py-1.5 rounded text-sm transition appearance-none cursor-pointer outline-none border-none shadow-sm h-[32px] bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%239ca3af%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:calc(100%-0.5rem)_center] bg-[length:10px_10px]">
+                                <option value="">Clear Logs...</option>
+                                <option value="1">Older than 1hr</option>
+                                <option value="12">Older than 12hrs</option>
+                                <option value="24">Older than 24hrs</option>
+                                <option value="all">Clear All Logs</option>
+                            </select>
+                            <span class="inline-flex h-2 w-2 rounded-full bg-secondary"></span>
+                            <span class="text-xs text-gray-500 font-mono">Live appending</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 overflow-auto bg-[#050505] p-4 text-xs font-mono text-gray-300 space-y-2 custom-scrollbar"
+                        id="terminal-output">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. Gallery Section -->
+            <section id="gallery-section" class="content-section">
+                <div class="mb-6 flex justify-between items-end">
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-1">Project Gallery</h2>
+                        <p class="text-gray-400 text-sm">Hardware setup, circuit diagrams, and prototype images.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                    <!-- 3D Interactive Prototype -->
+                    <div class="bg-darkCard rounded-xl border border-primary/30 overflow-hidden group cursor-pointer lg:col-span-2 lg:row-span-2 relative">
+                        <div id="robot-3d-container" class="h-[500px] w-full bg-gradient-to-b from-[#0b0f19] to-[#151c2c] relative">
+                            <!-- Overlay Info -->
+                            <div class="absolute top-6 left-6 z-20 pointer-events-none">
+                                <div class="inline-flex items-center px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-widest mb-2">
+                                    <span class="flex w-1.5 h-1.5 bg-primary rounded-full mr-2 animate-pulse"></span>
+                                    Live 3D Render
+                                </div>
+                                <h4 class="text-2xl font-bold text-white">ESP32-BOT <span class="text-primary">X1</span></h4>
+                                <p class="text-xs text-gray-400">Cinematic Engineering Showcase</p>
+                            </div>
+
+                            <!-- Controls Guide -->
+                            <div class="absolute bottom-6 right-6 z-20 flex gap-4 text-gray-500 text-[10px] uppercase tracking-widest pointer-events-none">
+                                <span><i class="fa-solid fa-mouse mr-1"></i> Orbit</span>
+                                <span><i class="fa-solid fa-arrows-up-down mr-1"></i> Zoom</span>
+                                <span><i class="fa-solid fa-hand-pointer mr-1"></i> Drag</span>
+                            </div>
+
+                            <!-- Holographic Elements -->
+                            <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-5 pointer-events-none"></div>
+                        </div>
+                        <div class="p-6 border-t border-gray-800">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="font-bold text-xl text-white mb-1">Interactive Hardware Prototype</h4>
+                                    <p class="text-sm text-gray-400">High-fidelity engineering model with real-time sensor visualization and antigravity display.</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span class="px-2 py-1 bg-gray-800 rounded text-[10px] text-gray-400 border border-gray-700">PBR MATERIALS</span>
+                                    <span class="px-2 py-1 bg-gray-800 rounded text-[10px] text-gray-400 border border-gray-700">60 FPS</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="bg-gray-900/50 p-3 rounded-lg border border-gray-800">
+                                    <p class="text-[10px] text-gray-500 uppercase mb-1">Primary Controller</p>
+                                    <p class="text-sm text-white font-medium">ESP32 NodeMCU</p>
+                                </div>
+                                <div class="bg-gray-900/50 p-3 rounded-lg border border-gray-800">
+                                    <p class="text-[10px] text-gray-500 uppercase mb-1">Visual Interface</p>
+                                    <p class="text-sm text-white font-medium">16x2 I2C LCD</p>
+                                </div>
+                                <div class="bg-gray-900/50 p-3 rounded-lg border border-gray-800">
+                                    <p class="text-[10px] text-gray-500 uppercase mb-1">Energy Cell</p>
+                                    <p class="text-sm text-white font-medium">Dual 18650 Li-ion</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Cards -->
+                    <div class="bg-darkCard rounded-xl border border-gray-800 overflow-hidden group cursor-pointer tilt-card" onclick="openCircuitModal()">
+                        <div class="h-48 overflow-hidden relative">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
+                                <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                            </div>
+                            <img src="images/circuit_diagram.png"
+                                alt="Hardware Setup"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold text-white">Circuit Setup</h4>
+                            <p class="text-xs text-gray-400 mt-1">Click to view ESP32 microcontroller pinout and connections.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-darkCard rounded-xl border border-gray-800 overflow-hidden group cursor-pointer tilt-card" onclick="openSensorGallery()">
+                        <div class="h-48 overflow-hidden relative">
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex items-center justify-center">
+                                <i class="fa-solid fa-magnifying-glass-plus text-white text-3xl"></i>
+                            </div>
+                            <img src="images/sensor_modules_cover.png"
+                                alt="Sensors"
+                                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold text-white">Sensor Modules</h4>
+                            <p class="text-xs text-gray-400 mt-1">Click to view KY-038 Sound, HC-SR501 PIR, HC-SR04 Ultrasonic & MPU6050 modules.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. Documentation Section -->
+            <section id="docs-section" class="content-section">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-darkCard rounded-xl border border-gray-800 p-8 shadow-lg">
+                        <h2 class="text-3xl font-bold text-white mb-6 border-b border-gray-800 pb-4">Project
+                            Documentation</h2>
+
+                        <div class="space-y-8 text-gray-300">
+                            <!-- Abstract -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-3 flex items-center"><i
+                                        class="fa-solid fa-file-lines text-primary mr-2"></i> 1. Abstract</h3>
+                                <p class="leading-relaxed text-sm">Libraries are designated silent zones, but
+                                    maintaining silence manually is tedious. This project proposes an IoT-based Smart
+                                    Library Silent Monitoring System that automatically detects noise disruptions and
+                                    motion events. By combining sound sensors and motion detectors, the system
+                                    identifies disturbances, logs the events, and displays them on a centralized modern
+                                    dashboard, allowing library administrators to monitor specific zones efficiently
+                                    without physical patrols.</p>
+                            </div>
+
+                            <!-- Objectives -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-3 flex items-center"><i
+                                        class="fa-solid fa-bullseye text-primary mr-2"></i> 2. Objectives</h3>
+                                <ul class="list-disc pl-6 space-y-2 text-sm">
+                                    <li>Automate the detection of noise above permissible levels (e.g., >60dB).</li>
+                                    <li>Track human presence/motion in restricted or specific silent areas.</li>
+                                    <li>Provide a real-time visualization dashboard for library staff.</li>
+                                    <li>Store historical logs for analysis of peak disturbance hours.</li>
+                                </ul>
+                            </div>
+
+                            <!-- Hardware Components -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-4 flex items-center"><i
+                                        class="fa-solid fa-microchip text-primary mr-2"></i> 3. Hardware Components</h3>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i class="fas fa-microchip text-primary text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Microcontroller</h4>
+                                            <p class="text-xs text-gray-400 mt-1">ESP32 serves as the brain,
+                                                processing sensor data efficiently.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i
+                                            class="fas fa-satellite-dish text-secondary text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Ultrasonic Sensor</h4>
+                                            <p class="text-xs text-gray-400 mt-1">Measures distance to detect if a
+                                                patron is occupying a seat.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i class="fas fa-wave-square text-accent text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">PIR Sensor</h4>
+                                            <p class="text-xs text-gray-400 mt-1">Detects human presence passively to
+                                                ensure targeted monitoring.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i
+                                            class="fas fa-microphone-alt text-primary text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Sound Sensor</h4>
+                                            <p class="text-xs text-gray-400 mt-1">High-sensitivity module to detect
+                                                Decibel (dB) spikes.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i class="fas fa-volume-up text-danger text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Buzzer / Alarm</h4>
+                                            <p class="text-xs text-gray-400 mt-1">Soft, escalating audible tone when
+                                                prolonged noise is detected.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i class="fas fa-desktop text-gray-300 text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">LCD Display</h4>
+                                            <p class="text-xs text-gray-400 mt-1">I2C LCD for showing real-time noise
+                                                levels and "SILENCE" prompts.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i class="fas fa-lightbulb text-yellow-400 text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Status LEDs</h4>
+                                            <p class="text-xs text-gray-400 mt-1">Visual indicators for system status,
+                                                motion detection, and noise alerts.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-start">
+                                        <i class="fas fa-arrows-spin text-purple-400 text-xl mt-1 mr-3 w-6 text-center"></i>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">MPU6050 IMU</h4>
+                                            <p class="text-xs text-gray-400 mt-1">3-axis Accelerometer & 3-axis Gyroscope to
+                                                monitor stability and motion orientation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Software Stack & Architecture -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-4 flex items-center"><i
+                                        class="fa-solid fa-code text-primary mr-2"></i> 4. Software Stack & Architecture
+                                </h3>
+
+                                <div class="bg-darkBg p-5 rounded-lg border border-gray-800 mb-4">
+                                    <h4 class="text-white font-semibold mb-2">System Architecture</h4>
+                                    <p class="text-sm text-gray-400">A centralized microcontroller orchestrates input
+                                        from various sensors to determine the noise level and presence of individuals,
+                                        subsequently triggering locational alerts or dashboard updates.</p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-center">
+                                        <div
+                                            class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center mr-3">
+                                            <i class="fas fa-code text-blue-400"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Firmware Development</h4>
+                                            <p class="text-xs text-gray-400">C++ based firmware for low-level hardware
+                                                control.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-center">
+                                        <div
+                                            class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center mr-3">
+                                            <i class="fas fa-network-wired text-green-400"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Sensor Fusion</h4>
+                                            <p class="text-xs text-gray-400">Algorithm combining Infrared (IR) and Sonar (ultrasonic) to prevent
+                                                false positives.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-center">
+                                        <div
+                                            class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center mr-3">
+                                            <i class="fas fa-brain text-purple-400"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Detection Algorithm</h4>
+                                            <p class="text-xs text-gray-400">Time-gated window to differentiate brief vs
+                                                sustained noise.</p>
+                                        </div>
+                                    </div>
+                                    <div class="bg-darkBg p-4 rounded-lg border border-gray-800 flex items-center">
+                                        <div
+                                            class="w-10 h-10 rounded-lg bg-gray-800 flex items-center justify-center mr-3">
+                                            <i class="fas fa-signal text-yellow-400"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-semibold text-white text-sm">Communication</h4>
+                                            <p class="text-xs text-gray-400">Wi-Fi Serial protocol for
+                                                real-time telemetry.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Working Principle -->
+                            <div>
+                                <h3 class="text-xl font-semibold text-white mb-4 flex items-center"><i
+                                        class="fa-solid fa-cogs text-primary mr-2"></i> 5. Working Principle & Features
+                                </h3>
+                                <div
+                                    class="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-700 before:to-transparent">
+                                    <div
+                                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                        <div
+                                            class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-700 bg-darkCard text-primary font-bold z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                            01
+                                        </div>
+                                        <div
+                                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-darkBg border border-gray-800 p-4 rounded-lg">
+                                            <h4 class="font-bold text-white text-sm mb-1">Monitoring</h4>
+                                            <p class="text-xs text-gray-400">Stationary sensor nodes continuously
+                                                monitor the ambient acoustic levels of their designated zones.</p>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                        <div
+                                            class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-700 bg-darkCard text-accent font-bold z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                            02
+                                        </div>
+                                        <div
+                                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-darkBg border border-gray-800 p-4 rounded-lg">
+                                            <h4 class="font-bold text-white text-sm mb-1">Verification</h4>
+                                            <p class="text-xs text-gray-400">Sound sensor spikes are verified alongside
+                                                PIR data to confirm human presence before logging a disturbance.</p>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                        <div
+                                            class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-700 bg-darkCard text-secondary font-bold z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                            03
+                                        </div>
+                                        <div
+                                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-darkBg border border-gray-800 p-4 rounded-lg">
+                                            <h4 class="font-bold text-white text-sm mb-1">Processing</h4>
+                                            <p class="text-xs text-gray-400">The microcontroller processes the data. If
+                                                noise exceeds the threshold for a set duration, an alert state is
+                                                triggered.</p>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                        <div
+                                            class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-700 bg-darkCard text-danger font-bold z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                                            04
+                                        </div>
+                                        <div
+                                            class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-darkBg border border-gray-800 p-4 rounded-lg">
+                                            <h4 class="font-bold text-white text-sm mb-1">Alerting</h4>
+                                            <p class="text-xs text-gray-400">The LCD displays a visual "SILENCE PLEASE"
+                                                warning, LEDs flash, and a soft buzzer chimes. Data is sent to the IoT dashboard.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Key Features -->
+                            <div class="bg-[#101524] p-6 rounded-xl border border-gray-800">
+                                <h4 class="font-semibold text-white mb-4 text-base tracking-wide uppercase text-center">
+                                    Key Features</h4>
+                                <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-secondary mt-1 mr-2 relative z-10"></i>
+                                        <span class="text-gray-300"><strong
+                                                class="text-white">Privacy-Preserving:</strong> No cameras or audio
+                                            recording; purely acoustic intensity and motion sensing.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-secondary mt-1 mr-2 relative z-10"></i>
+                                        <span class="text-gray-300"><strong class="text-white">Low-Cost
+                                                Implementation:</strong> Uses affordable off-the-shelf
+                                            components.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-secondary mt-1 mr-2 relative z-10"></i>
+                                        <span class="text-gray-300"><strong class="text-white">Smart Detection:</strong>
+                                            Reliable accuracy by cross-verifying motion and sound spikes.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-secondary mt-1 mr-2 relative z-10"></i>
+                                        <span class="text-gray-300"><strong class="text-white">Real-Time
+                                                Alerts:</strong> Immediate visual/audio feedback and remote dashboard
+                                            updates.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. Contact / Team -->
+            <section id="team-section" class="content-section">
+                <div class="max-w-5xl mx-auto">
+                    <!-- Team Info -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-white mb-2 text-center">Project Team</h2>
+                        <p class="text-gray-400 mb-8 text-sm text-center">Developed by B.Tech CSE students as part of
+                            the second year
+                            academic project.</p>
+
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 gap-6 max-h-[70vh] overflow-y-auto custom-scrollbar pr-2 pb-4">
+                            <!-- Tanmay -->
+                            <div
+                                class="bg-darkCard rounded-xl border border-gray-800 p-5 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
+                                <div class="absolute w-2 h-full bg-blue-500 left-0 top-0"></div>
+                                <img src="https://ui-avatars.com/api/?name=Tanmay&size=100&background=3b82f6&color=fff"
+                                    class="w-20 h-20 rounded-full border-2 border-gray-700 shadow-lg" alt="Tanmay">
+                                <div class="text-center sm:text-left">
+                                    <h3 class="text-lg font-bold text-white">Tanmay</h3>
+                                    <p class="text-blue-400 font-medium text-sm">B.Tech Computer Science & Engineering
+                                    </p>
+                                    <p class="text-gray-400 text-xs mt-1"><i
+                                            class="fa-solid fa-building-columns mr-1"></i>
+                                        Chitkara University</p>
+                                    <p class="text-gray-400 text-xs mt-1"><i class="fa-solid fa-envelope mr-1"></i>
+                                        tanmay1575.be24@chitkarauniversity.edu.in</p>
+                                    <div class="flex gap-3 justify-center sm:justify-start mt-3">
+                                        <a href="mailto:tanmay1575.be24@chitkarauniversity.edu.in"
+                                            class="text-gray-400 hover:text-white transition"><i
+                                                class="fa-solid fa-envelope text-lg"></i></a>
+                                        <a href="https://www.linkedin.com/in/tanmay-mittal-269736360?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#0077b5] transition"><i
+                                                class="fa-brands fa-linkedin text-lg"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vanshika Sharma -->
+                            <div
+                                class="bg-darkCard rounded-xl border border-gray-800 p-5 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
+                                <div class="absolute w-2 h-full bg-pink-500 left-0 top-0"></div>
+                                <img src="https://ui-avatars.com/api/?name=Vanshika+Sharma&size=100&background=ec4899&color=fff"
+                                    class="w-20 h-20 rounded-full border-2 border-gray-700 shadow-lg"
+                                    alt="Vanshika Sharma">
+                                <div class="text-center sm:text-left">
+                                    <h3 class="text-lg font-bold text-white">Vanshika Sharma</h3>
+                                    <p class="text-pink-400 font-medium text-sm">B.Tech Computer Science & Engineering
+                                    </p>
+                                    <p class="text-gray-400 text-xs mt-1"><i
+                                            class="fa-solid fa-building-columns mr-1"></i>
+                                        Chitkara University</p>
+                                    <p class="text-gray-400 text-xs mt-1"><i class="fa-solid fa-envelope mr-1"></i>
+                                        vanshika1614.be24@chitkarauniversity.edu.in</p>
+                                    <div class="flex gap-3 justify-center sm:justify-start mt-3">
+                                        <a href="mailto:vanshika.1614.be24@chitkarauniversity.edu.in"
+                                            class="text-gray-400 hover:text-white transition"><i
+                                                class="fa-solid fa-envelope text-lg"></i></a>
+                                        <a href="https://www.linkedin.com/in/vanshika-sharma-5b596b32a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#0077b5] transition"><i
+                                                class="fa-brands fa-linkedin text-lg"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vanshika -->
+                            <div
+                                class="bg-darkCard rounded-xl border border-gray-800 p-5 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
+                                <div class="absolute w-2 h-full bg-teal-500 left-0 top-0"></div>
+                                <img src="https://ui-avatars.com/api/?name=Vanshika&size=100&background=14b8a6&color=fff"
+                                    class="w-20 h-20 rounded-full border-2 border-gray-700 shadow-lg" alt="Vanshika">
+                                <div class="text-center sm:text-left">
+                                    <h3 class="text-lg font-bold text-white">Vanshika</h3>
+                                    <p class="text-teal-400 font-medium text-sm">B.Tech Computer Science & Engineering
+                                    </p>
+                                    <p class="text-gray-400 text-xs mt-1"><i
+                                            class="fa-solid fa-building-columns mr-1"></i>
+                                        Chitkara University</p>
+                                    <p class="text-gray-400 text-xs mt-1"><i class="fa-solid fa-envelope mr-1"></i>
+                                        vanshika1610.be24@chitkarauniversity.edu.in</p>
+                                    <div class="flex gap-3 justify-center sm:justify-start mt-3">
+                                        <a href="mailto:vanshika1610.be24@chitkarauniversity.edu.in"
+                                            class="text-gray-400 hover:text-white transition"><i
+                                                class="fa-solid fa-envelope text-lg"></i></a>
+                                        <a href="https://www.linkedin.com/in/vanshika-jindal-82432b303?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#0077b5] transition"><i
+                                                class="fa-brands fa-linkedin text-lg"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Vanshika Gupta -->
+                            <div
+                                class="bg-darkCard rounded-xl border border-gray-800 p-5 flex flex-col sm:flex-row items-center gap-5 relative overflow-hidden">
+                                <div class="absolute w-2 h-full bg-purple-500 left-0 top-0"></div>
+                                <img src="https://ui-avatars.com/api/?name=Vanshika+Gupta&size=100&background=a855f7&color=fff"
+                                    class="w-20 h-20 rounded-full border-2 border-gray-700 shadow-lg"
+                                    alt="Vanshika Gupta">
+                                <div class="text-center sm:text-left">
+                                    <h3 class="text-lg font-bold text-white">Vanshika Gupta</h3>
+                                    <p class="text-purple-400 font-medium text-sm">B.Tech Computer Science & Engineering
+                                    </p>
+                                    <p class="text-gray-400 text-xs mt-1"><i
+                                            class="fa-solid fa-building-columns mr-1"></i>
+                                        Chitkara University</p>
+                                    <p class="text-gray-400 text-xs mt-1"><i class="fa-solid fa-envelope mr-1"></i>
+                                        vanshika1611.be24@chitkarauniversity.edu.in</p>
+                                    <div class="flex gap-3 justify-center sm:justify-start mt-3">
+                                        <a href="mailto:vanshika.1611.be24@chitkarauniversity.edu.in"
+                                            class="text-gray-400 hover:text-white transition"><i
+                                                class="fa-solid fa-envelope text-lg"></i></a>
+                                        <a href="https://www.linkedin.com/in/vanshika-gupta-666445324?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#0077b5] transition"><i
+                                                class="fa-brands fa-linkedin text-lg"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+
+            <!-- 14. User Management -->
+            <section id="users-section" class="content-section">
+                <div class="max-w-5xl mx-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-3xl font-bold text-white">User Access Management</h2>
+                        <button class="px-4 py-2 bg-primary hover:bg-blue-600 text-white rounded-lg transition text-sm font-medium flex items-center" onclick="alert('Adding new users is restricted in this demo environment.')">
+                            <i class="fa-solid fa-user-plus mr-2"></i> Add New User
+                        </button>
+                    </div>
+
+                    <div class="bg-darkCard rounded-xl border border-gray-800 overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-gray-800/50 text-gray-400 text-xs uppercase tracking-wider">
+                                        <th class="p-4 font-medium">User</th>
+                                        <th class="p-4 font-medium">Password</th>
+                                        <th class="p-4 font-medium">Role</th>
+                                        <th class="p-4 font-medium">Status</th>
+                                        <th class="p-4 font-medium">Last Login</th>
+                                        <th class="p-4 font-medium text-right">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-sm divide-y divide-gray-800">
+                                    <!-- User 1 -->
+                                    <tr class="hover:bg-gray-800/30 transition">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <img src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" class="w-8 h-8 rounded-full">
+                                                <div>
+                                                    <p class="text-white font-medium">Admin User</p>
+                                                    <p class="text-xs text-gray-500">admin@library.edu</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4"><span class="text-white font-mono bg-gray-700 px-2 py-1 rounded text-xs">1234</span></td>
+                                        <td class="p-4"><span class="bg-primary/20 text-primary border border-primary/30 px-2 py-1 rounded text-xs">Administrator</span></td>
+                                        <td class="p-4"><span class="flex items-center text-secondary text-xs"><span class="w-2 h-2 rounded-full bg-secondary mr-2"></span> Active</span></td>
+                                        <td class="p-4 text-gray-400">Just now</td>
+                                        <td class="p-4 text-right">
+                                            <button class="text-gray-400 hover:text-white mx-1" onclick="alert('Edit user functionality is currently disabled in the demo version.')"><i class="fa-solid fa-pen"></i></button>
+                                        </td>
+                                    </tr>
+                                    <!-- User 2 -->
+                                    <tr class="hover:bg-gray-800/30 transition">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <img src="https://ui-avatars.com/api/?name=Librarian+Jane&background=8b5cf6&color=fff" class="w-8 h-8 rounded-full">
+                                                <div>
+                                                    <p class="text-white font-medium">Librarian Jane</p>
+                                                    <p class="text-xs text-gray-500">jane@library.edu</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4"><span class="text-white font-mono bg-gray-700 px-2 py-1 rounded text-xs">1234</span></td>
+                                        <td class="p-4"><span class="bg-accent/20 text-accent border border-accent/30 px-2 py-1 rounded text-xs">Staff</span></td>
+                                        <td class="p-4"><span class="flex items-center text-secondary text-xs"><span class="w-2 h-2 rounded-full bg-secondary mr-2"></span> Active</span></td>
+                                        <td class="p-4 text-gray-400">2 hours ago</td>
+                                        <td class="p-4 text-right">
+                                            <button class="text-gray-400 hover:text-white mx-1" onclick="alert('Edit user functionality is currently disabled in the demo version.')"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="text-gray-400 hover:text-danger mx-1" onclick="alert('Cannot delete built-in demo users.')"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                    <!-- User 3 -->
+                                    <tr class="hover:bg-gray-800/30 transition">
+                                        <td class="p-4">
+                                            <div class="flex items-center gap-3">
+                                                <img src="https://ui-avatars.com/api/?name=Night+Guard&background=64748b&color=fff" class="w-8 h-8 rounded-full">
+                                                <div>
+                                                    <p class="text-white font-medium">Night Guard</p>
+                                                    <p class="text-xs text-gray-500">guard@library.edu</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="p-4"><span class="text-white font-mono bg-gray-700 px-2 py-1 rounded text-xs">1234</span></td>
+                                        <td class="p-4"><span class="bg-gray-700 text-gray-300 border border-gray-600 px-2 py-1 rounded text-xs">Viewer</span></td>
+                                        <td class="p-4"><span class="flex items-center text-gray-500 text-xs"><span class="w-2 h-2 rounded-full bg-gray-500 mr-2"></span> Offline</span></td>
+                                        <td class="p-4 text-gray-400">Yesterday</td>
+                                        <td class="p-4 text-right">
+                                            <button class="text-gray-400 hover:text-white mx-1" onclick="alert('Edit user functionality is currently disabled in the demo version.')"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="text-gray-400 hover:text-danger mx-1" onclick="alert('Cannot delete built-in demo users.')"><i class="fa-solid fa-trash"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        <!-- Circuit Diagram Modal -->
+        <div id="circuit-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeCircuitModal()">
+            <!-- Translucent blue-white checkered overlay -->
+            <div class="absolute inset-0 sensor-checker-bg"></div>
+
+            <!-- Modal Content -->
+            <div class="relative z-10 w-full max-w-4xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-primary/40 bg-darkCard/90 backdrop-blur-xl shadow-2xl shadow-primary/10 p-8 animate-fade-in-up">
+                <!-- Close Button -->
+                <button onclick="closeCircuitModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-800/80 hover:bg-danger/80 text-white flex items-center justify-center transition-colors z-20">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <!-- Header -->
+                <div class="text-center mb-6">
+                    <div class="inline-flex items-center px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-3">
+                        <i class="fa-solid fa-circle-nodes mr-2"></i> Hardware Wiring
+                    </div>
+                    <h2 class="text-3xl font-bold text-white">Circuit Schematic</h2>
+                    <p class="text-gray-400 text-sm mt-2">ESP32 Pin Connections & Schematic Diagram</p>
+                </div>
+
+                <!-- Schematic Image -->
+                <div class="bg-gray-900 rounded-xl overflow-hidden p-4 flex items-center justify-center border border-gray-800 mb-6">
+                    <img src="images/circuit_diagram.png" alt="ESP32 Connections Circuit Diagram" class="max-w-full max-h-[50vh] object-contain rounded-lg">
+                </div>
+
+                <!-- Connections Table -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gray-900/50 p-5 rounded-xl border border-gray-800">
+                        <h4 class="font-semibold text-white mb-3 text-sm flex items-center"><i class="fa-solid fa-plug text-primary mr-2"></i> ESP32 Pinout Connections</h4>
+                        <table class="w-full text-left text-xs">
+                            <thead>
+                                <tr class="text-gray-500 border-b border-gray-800"><th class="pb-2">Sensor / Peripheral</th><th class="pb-2">ESP32 Pin</th><th class="pb-2">Signal Type</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-800/50 text-gray-300">
+                                <tr><td class="py-2 font-medium text-white">KY-038 Sound Sensor</td><td class="py-2">GPIO 13</td><td class="py-2">Analog / Digital</td></tr>
+                                <tr><td class="py-2 font-medium text-white">HC-SR501 PIR Sensor</td><td class="py-2">GPIO 12</td><td class="py-2">Digital Input</td></tr>
+                                <tr><td class="py-2 font-medium text-white">HC-SR04 Ultrasonic (Trig)</td><td class="py-2">GPIO 26</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">HC-SR04 Ultrasonic (Echo)</td><td class="py-2">GPIO 27</td><td class="py-2">Digital Input</td></tr>
+                                <tr><td class="py-2 font-medium text-white">Active Buzzer</td><td class="py-2">GPIO 25</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">Status LED</td><td class="py-2">GPIO 14</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">L298N Motor Driver (IN1)</td><td class="py-2">GPIO 18</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">L298N Motor Driver (IN2)</td><td class="py-2">GPIO 19</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">L298N Motor Driver (IN3)</td><td class="py-2">GPIO 32</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">L298N Motor Driver (IN4)</td><td class="py-2">GPIO 33</td><td class="py-2">Digital Output</td></tr>
+                                <tr><td class="py-2 font-medium text-white">MPU6050 IMU (SDA / SCL)</td><td class="py-2">GPIO 21 / 22</td><td class="py-2">I2C Serial</td></tr>
+                                <tr><td class="py-2 font-medium text-white">I2C LCD Display (SDA / SCL)</td><td class="py-2">GPIO 21 / 22</td><td class="py-2">I2C Serial</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="bg-gray-900/50 p-5 rounded-xl border border-gray-800 text-xs text-gray-400 space-y-3">
+                        <h4 class="font-semibold text-white text-sm flex items-center"><i class="fa-solid fa-triangle-exclamation text-yellow-500 mr-2"></i> Wiring Notes</h4>
+                        <p><strong class="text-white">Power & Ground:</strong> All sensor/peripheral VCC and GND pins are grouped and connected to a single 5V VCC and GND pinout on the ESP32.</p>
+                        <p><strong class="text-white">I2C Bus Sharing:</strong> Both the I2C LCD and the MPU6050 share the exact same I2C SDA (GPIO 21) and SCL (GPIO 22) lines, each operating on their respective I2C addresses.</p>
+                        <p><strong class="text-white">Motor Control (L298N):</strong> Motor driver inputs (IN1-IN4) are assigned to pins GPIO 18, 19, 32, and 33 respectively for robotic movement control.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sensor Gallery Modal -->
+            <div id="sensor-gallery-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeSensorGallery()">
+                <!-- Translucent blue-white checkered overlay -->
+                <div class="absolute inset-0 sensor-checker-bg"></div>
+
+                <!-- Modal Content -->
+                <div class="relative z-10 w-full max-w-5xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-primary/40 bg-darkCard/90 backdrop-blur-xl shadow-2xl shadow-primary/10 p-8 animate-fade-in-up">
+                    <!-- Close Button -->
+                    <button onclick="closeSensorGallery()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-gray-800/80 hover:bg-danger/80 text-white flex items-center justify-center transition-colors z-20">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+
+                    <!-- Header -->
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-xs font-bold uppercase tracking-widest mb-3">
+                            <i class="fa-solid fa-microchip mr-2"></i> Hardware Components
+                        </div>
+                        <h2 class="text-3xl font-bold text-white">Sensor Modules</h2>
+                        <p class="text-gray-400 text-sm mt-2">The core sensing peripherals powering our monitoring system.</p>
+                    </div>
+
+                    <!-- Sensor Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- Sensor 1: Sound -->
+                        <div class="sensor-modal-card group">
+                            <div class="h-52 overflow-hidden rounded-t-xl relative bg-gray-900">
+                                <img src="images/KY-038 Sound Sensor.jpeg" alt="KY-038 Sound Sensor" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center"><i class="fa-solid fa-microphone text-primary"></i></span>
+                                    <h3 class="text-lg font-bold text-white">KY-038 Sound Sensor</h3>
+                                </div>
+                                <p class="text-sm text-gray-400 leading-relaxed">High-sensitivity microphone module that detects ambient noise levels. Outputs both analog and digital signals. Used to measure decibel (dB) levels in library silent zones and trigger alerts when noise exceeds the 60 dB threshold.</p>
+                                <div class="mt-3 flex gap-2 flex-wrap">
+                                    <span class="text-[10px] px-2 py-1 rounded bg-primary/10 text-primary border border-primary/20 font-medium">Analog + Digital</span>
+                                    <span class="text-[10px] px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700 font-medium">Pin: GPIO 13</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sensor 2: PIR -->
+                        <div class="sensor-modal-card group">
+                            <div class="h-52 overflow-hidden rounded-t-xl relative bg-gray-900">
+                                <img src="images/pir sensor.webp" alt="HC-SR501 PIR Sensor" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center"><i class="fa-solid fa-wave-square text-accent"></i></span>
+                                    <h3 class="text-lg font-bold text-white">HC-SR501 PIR Sensor</h3>
+                                </div>
+                                <p class="text-sm text-gray-400 leading-relaxed">Passive Infrared sensor that detects human body heat (infrared radiation) to sense motion and presence. Provides a digital HIGH output when movement is detected within its adjustable range and sensitivity cone.</p>
+                                <div class="mt-3 flex gap-2 flex-wrap">
+                                    <span class="text-[10px] px-2 py-1 rounded bg-accent/10 text-accent border border-accent/20 font-medium">Digital Output</span>
+                                    <span class="text-[10px] px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700 font-medium">Pin: GPIO 12</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sensor 3: Ultrasonic -->
+                        <div class="sensor-modal-card group">
+                            <div class="h-52 overflow-hidden rounded-t-xl relative bg-gray-900">
+                                <img src="images/hc-sr04-ultrasonic-sensor.jpg" alt="HC-SR04 Ultrasonic Sensor" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-secondary/20 flex items-center justify-center"><i class="fa-solid fa-satellite-dish text-secondary"></i></span>
+                                    <h3 class="text-lg font-bold text-white">HC-SR04 Ultrasonic Sensor</h3>
+                                </div>
+                                <p class="text-sm text-gray-400 leading-relaxed">Measures distance by emitting ultrasonic sound pulses and calculating the time for the echo to return. Effective range of 2–400 cm. Used for obstacle detection and proximity measurement during robot navigation.</p>
+                                <div class="mt-3 flex gap-2 flex-wrap">
+                                    <span class="text-[10px] px-2 py-1 rounded bg-secondary/10 text-secondary border border-secondary/20 font-medium">Trig + Echo</span>
+                                    <span class="text-[10px] px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700 font-medium">Pins: GPIO 26, 27</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sensor 4: MPU6050 -->
+                        <div class="sensor-modal-card group">
+                            <div class="h-52 overflow-hidden rounded-t-xl relative bg-gray-900">
+                                <img src="images/MPU6050-Gyroscope-Sensor.webp" alt="MPU6050 Gyroscope/Accelerometer" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <div class="p-5">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center"><i class="fa-solid fa-arrows-spin text-purple-400"></i></span>
+                                    <h3 class="text-lg font-bold text-white">MPU6050 IMU Sensor</h3>
+                                </div>
+                                <p class="text-sm text-gray-400 leading-relaxed">6-axis Inertial Measurement Unit combining a 3-axis accelerometer and 3-axis gyroscope. Detects tilt, fall events, and impact/tampering of the robot. Communicates via I2C protocol for real-time orientation monitoring.</p>
+                                <div class="mt-3 flex gap-2 flex-wrap">
+                                    <span class="text-[10px] px-2 py-1 rounded bg-purple-500/10 text-purple-400 border border-purple-500/20 font-medium">I2C Protocol</span>
+                                    <span class="text-[10px] px-2 py-1 rounded bg-gray-800 text-gray-400 border border-gray-700 font-medium">Pins: SDA 21, SCL 22</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- 12. Footer -->
+        <footer
+            class="bg-darkBg border-t border-gray-800 py-4 px-6 text-center lg:text-left flex flex-col lg:flex-row justify-between items-center text-xs text-gray-500 z-10 w-full"
+            style="flex-shrink: 0;">
+            <div class="mb-2 lg:mb-0">
+                &copy; 2026 Smart Library Silent Monitoring System. All rights reserved.
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-primary transition"
+                    onclick="document.querySelector('[data-target=\'docs-section\']').click()">Documentation</a>
+                <a href="#" class="hover:text-primary transition"
+                    onclick="document.querySelector('[data-target=\'team-section\']').click()">Contact</a>
+                <a href="#" class="hover:text-primary transition"
+                    onclick="document.querySelector('[data-target=\'home-section\']').click()">Home</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Chart.js and Socket.IO MUST be loaded before main.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+    <script type="module" src="js/three-robot.js"></script>
+</body>
+
+</html>

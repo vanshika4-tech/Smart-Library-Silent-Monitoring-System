@@ -1,0 +1,164 @@
+/* Custom Scrollbar for a sleek look */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #0b0f19;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #1f2937;
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #374151;
+}
+
+/* Base styles and utilities */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Navigation active state styling */
+.nav-link.active {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border-left: 3px solid #3b82f6;
+}
+.nav-link {
+    border-left: 3px solid transparent;
+    color: #9ca3af;
+}
+.nav-link:hover:not(.active) {
+    background-color: rgba(31, 41, 55, 0.5);
+    color: #e5e7eb;
+}
+
+/* Content section visibility */
+.content-section {
+    display: none;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+.content-section.active {
+    display: block;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: rgba(21, 28, 44, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.glass-panel {
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 30px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(139, 92, 246, 0); }
+    100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+}
+
+.motion-active-pulse {
+    animation: pulse-ring 2s infinite;
+}
+
+/* Responsive sidebar toggle */
+@media (max-width: 1024px) {
+    #sidebar {
+        position: fixed;
+        height: 100vh;
+        transform: translateX(-100%);
+    }
+    #sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+/* 3D Tilt Card Effect */
+.tilt-card {
+    transition: transform 0.1s ease-out, box-shadow 0.2s ease;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+.tilt-card:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(59, 130, 246, 0.2);
+    z-index: 10;
+}
+.tilt-card > * {
+    pointer-events: none; /* Let parent handle tilt events */
+}
+.tilt-card model-viewer {
+    pointer-events: auto; /* Re-enable for interaction */
+}
+
+model-viewer {
+    --poster-color: transparent;
+    background-color: transparent;
+}
+
+/* ==========================================
+   Sensor Gallery Modal
+   ========================================== */
+
+/* Blue-white translucent checkered overlay */
+.sensor-checker-bg {
+    background-image:
+        linear-gradient(45deg, rgba(59, 130, 246, 0.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(59, 130, 246, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.06) 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+    background-color: rgba(5, 8, 15, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+/* Individual sensor card inside the modal */
+.sensor-modal-card {
+    background: linear-gradient(160deg, rgba(21, 28, 44, 0.95) 0%, rgba(11, 15, 25, 0.98) 100%);
+    border: 1px solid rgba(55, 65, 81, 0.6);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.sensor-modal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15), 0 0 0 1px rgba(59, 130, 246, 0.3);
+    border-color: rgba(59, 130, 246, 0.4);
+}
+
+/* Modal open/close animation */
+#sensor-gallery-modal {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+}
+#sensor-gallery-modal.modal-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
